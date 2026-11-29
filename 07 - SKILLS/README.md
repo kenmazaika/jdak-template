@@ -31,13 +31,13 @@ skill can still be instance-bound (it might name a private blog, a local path, o
 
 | # | Skill | What it does |
 |---|---|---|
-| `07.03` | `loop-studio` | Build a complete, runnable vault loop from a plain-text brief. |
-| `07.07` | `checkbox-runner` | Execute checked boxes in a note, one run at a time. |
-| `07.08` | `project-boot` | Load a project's state and answer "where are we?" |
-| `07.09` | `project-status` | Write the project's status card. |
-| `07.10` | `three-phase-pr` | Research → implement → validate + open one focused PR. |
-| — | `vault-keeper` | Weekly inbox/capture digest. |
-| — | `qball-router` | Route work-product writes to the owning project. |
+| `07.03` | [`loop-studio`](07.03%20-%20loop-studio/SKILL.md) | Build a complete, runnable vault loop from a plain-text brief. |
+| `07.07` | [`checkbox-runner`](07.07%20-%20checkbox-runner/SKILL.md) | Execute checked boxes in a note, one run at a time. |
+| `07.08` | [`project-boot`](07.08%20-%20project-boot/SKILL.md) | Load a project's state and answer "where are we?" |
+| `07.09` | [`project-status`](07.09%20-%20project-status/SKILL.md) | Write the project's status card. |
+| `07.10` | [`three-phase-pr`](07.10%20-%20three-phase-pr/SKILL.md) | Research → implement → validate + open one focused PR. |
+| — | [`vault-keeper`](vault-keeper/SKILL.md) | Weekly inbox/capture digest. |
+| — | [`qball-router`](qball-router/SKILL.md) | Route work-product writes to the owning project. |
 
 ## Instance skills (do not ship)
 
