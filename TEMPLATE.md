@@ -56,7 +56,7 @@ empty) the instance.
    *Daily notes* plugin at `02 - AREAS/02.04 - daily-notes`, with the `daily-note` template.
 5. **Wire sync.** Follow `05 - KITS/05.04 - install/index.md` to configure rclone, install the sync
    runtime and watcher, and keep cron as a backstop. Point mobile *Remotely Save* at the same Dropbox folder.
-6. **Add your first project** (`01 - PROJECTS/NN.MM - slug/` from `project.md`) and
+6. **Add your first project** (`01 - PROJECTS/NN.MM - slug/` from `05 - KITS/05.02 - templates/project.md`) and
    register it in `BALLS.md`.
 
 ## What NOT to strip
