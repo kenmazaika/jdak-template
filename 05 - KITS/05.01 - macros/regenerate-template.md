@@ -42,8 +42,8 @@ output: "the regenerated base committed + pushed to jdak-template"
 ## Notes
 
 - **Only base files ship.** Instance surfaces (`01 PROJECTS`, `02.01/02.02/02.03`, `03`, `04`, `08`, `09`,
-  `10`) keep only their `README.md`. Skills: only the management kit (loop-studio, checkbox-runner,
-  project-boot, project-status, vault-keeper, qball-router).
+  `10`) keep only their `README.md`. A skill ships when its `SKILL.md` declares `base: true`; see
+  `07 - SKILLS/README.md` for the current base-skill registry.
 - **Never hand-edit the template repo.** Edit the vault, then regenerate — otherwise the next run
   overwrites you.
 - Run with `PUSH=0` first when changing the copy list; inspect, then push.
