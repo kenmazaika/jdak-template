@@ -16,12 +16,13 @@ to a *project* — a numbered folder in the **QBall** format. This is the cure f
 spray*: instead of strewing files across the workspace, the agent drops them into the
 project they belong to, and both of you can always find them again.
 
-## Two shelves: `01.02 - qballs/` + `CARDS/`
+## Two shelves: `01.02 - qballs/` + `01.01 - cards/`
 
 - **`01.02 - qballs/`** — the **QBalls**: contained, throwable buckets of work (the format below). Each ball is
   its own sub-folder, `01.02 - qballs/NN.MM - slug/`.
-- **`CARDS/`** — the **portfolio of outcomes**, one card per outcome tracked to completion (see
-  `CARDS/README.md`). Bigger than any single ball.
+- **`01.01 - cards/`** — the **portfolio of outcomes**: one markdown card per outcome
+  (`01.01 - cards/<slug>.md`), tracked to completion and linking the balls doing the work. A card is
+  bigger than any single ball. The template ships the shelf empty; create the folder with your first card.
 
 ## What a project is
 
