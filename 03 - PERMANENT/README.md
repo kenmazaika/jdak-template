@@ -1,7 +1,7 @@
 ---
 title: Permanent
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-09
 type: schema
 kind: fact
 status: active
@@ -24,9 +24,11 @@ a permanent page when it's central to a source or recurs across sources (see `SC
 |---|---|---|
 | `03.01` | `concepts/` | Ideas, models, mechanisms. *(system)* |
 | `03.02` | `guidance/` | Gated opinion / taste (L4). *(system)* |
-| `03.03` | `ken-resume/` | Long-lived personal artifacts (résumé / CV). |
-| `03.04` | `reddit-retrofit-examples/` | Subject shelf — worked examples (the base template ships this empty). |
-| `03.05` | `workshop/` | Permanent workshop strategy — the offer ladder + the curriculum. |
+| `03.03+` | `<subject>/` | **Subject shelves** — one per long-lived subject that is neither a concept nor guidance (a résumé, a set of worked examples, a strategy). Number them in order. |
+
+The first two shelves are reserved by the system. Everything from `03.03` up is yours: add a subject
+shelf only when the material recurs enough to outlive a single project. The template ships no subject
+shelves; you add them as they earn a place.
 
 ## Rules
 
