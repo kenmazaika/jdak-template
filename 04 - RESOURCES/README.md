@@ -1,7 +1,7 @@
 ---
 title: Resources
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-11
 type: schema
 kind: fact
 status: active
@@ -16,7 +16,8 @@ tags: [meta, schema, resources]
 1. **Domain shelves** — one per job-to-be-done, each topped by a rubric-scored `INDEX.md`.
 2. **A resource is a folder** — `source.md` (the raw material) + `shaped.md` (a skimmable, **raw-only** distill of the post's actual point — no invention).
 
-(Redesigned 2026-10-12 — proposals in `04.03 - proposals/`.)
+Shelves come in two kinds: **system shelves** (the machinery — captures, dictations, proposals, reviews,
+artifacts) and **domain shelves** (one per job-to-be-done, which you add as your own work needs them).
 
 ## The four layers
 
@@ -61,21 +62,22 @@ resource is self-contained on a phone.)
 | `04.03` | `proposals/` | Recommendations produced *for* the owner |
 | `04.04` | `reviews/` | Structured reviews / evaluations |
 | `04.05` | `artifacts/` | Reusable non-link files (renders, kits, datasets) — *(system)* |
-| `04.06` | `cold-email/` | Fill the lead funnel with outbound → `serves: [[MARKETING - Cold Email]]` |
-| `04.07` | `distribution/` | Get read — where the audience comes from |
-| `04.08` | `blog-content/` | Produce posts that rank + convert |
-| `04.09` | `workshop-funnel/` | Sell the $97 workshop seat |
-| `04.10` | `agent-tooling/` | Run + extend the agent stack |
 
-Each **domain shelf** (04.06–04.10): `INDEX.md` (scored shortlist) + one folder per resource.
+`04.01`–`04.05` are the **system shelves**: the rules for them ship here, and you create each one the
+first time a capture, dictation, proposal, review, or artifact needs a home.
+
+**Domain shelves (`04.06` and up) are yours.** Add one per job-to-be-done, numbered in order and named
+for the job rather than the source (`04.06 - <subject>/`). Each carries an `INDEX.md` (scored shortlist)
+plus one folder per resource. Add the row to this table when you add the shelf, so the map stays true;
+the template ships none.
 
 ## The "why it matters" key
 
 Every resource declares **which job it serves** (frontmatter on `shaped.md`) — this is what makes the shelf usable:
 
 ```yaml
-serves: "[[MARKETING - Cold Email]]"   # the job / area / question / project it informs
-why: "Gong's −44% is the number behind Decision 6 (no booking call)."   # one line
+serves: "[[<the area · project · question this informs>]]"   # the job it serves
+why: "<one line: what it changes about that job>"             # one line
 signal: 11                             # the rubric score (below)
 review_by: 2027-04-12                  # decay clock
 source_file: "source.md"               # the sibling raw file
@@ -96,9 +98,8 @@ mechanics** (X/Reddit/SEO/API) ≈ +3mo. The shelf `INDEX.md` flags anything pas
 
 ## Voice & provenance
 
-- **Voice:** every generated artifact follows the **Vault Voice Guide**
-  (`03 - PERMANENT/03.02 - guidance/02 - AREAS/02.03 - voice-guide/vault.md`) — short, skimmable, lists not prose,
-  bold key terms, no fluff.
+- **Voice:** every generated artifact follows the **Vault Voice Guide** (the owner's voice shelf,
+  `02 - AREAS/02.03 - voice-guide/`) — short, skimmable, lists not prose, bold key terms, no fluff.
 - **Provenance caveat:** resources summarize *other people's* material and are **not verified**.
   Each resource carries `provenance: third-party` (or `owner`), and the `shaped.md` opens with one
   line — `> Source: … — summarized capture of their claims; not independently verified.` State it
