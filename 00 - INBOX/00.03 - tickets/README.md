@@ -1,7 +1,7 @@
 ---
 title: Tickets
 created: 2026-10-15
-updated: 2026-10-17
+updated: 2026-12-12
 type: schema
 kind: fact
 status: active
@@ -92,7 +92,9 @@ The agent's reply is **a normal chat reply** — a few sentences, first person, 
 ## How a run works (the baton)
 
 1. You write your **message** in the ✍️ slot, tick **Execute**, sync.
-2. The **inbox sweep** (`cf2d5164` — the processing engine) sees the tick and runs the ticket:
+2. The **inbox sweep** — the scheduled agent job that processes this inbox, registered with your
+   other schedulers at install time (install guide → *Part D6 · Loops + schedulers*) — sees the tick
+   and runs the ticket:
    1. **Claims it** (untick Execute) — before any work.
    2. Ensures the **backing folder** — `09 - FLEETING/09.07 - tickets/<slug>/` (`prompts/` + `outputs/` + `work/`).
    3. Reads your **message**, **reverse-prompts** the *most effective OpenClaw prompt* to achieve it →
