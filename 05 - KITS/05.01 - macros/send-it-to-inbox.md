@@ -1,7 +1,7 @@
 ---
 title: "Macro — Send it to inbox"
 created: 2026-10-13
-updated: 2026-10-17
+updated: 2026-12-12
 type: macro
 status: active
 authority: authoritative
@@ -51,7 +51,7 @@ in the vault, so the owner has everything in Obsidian and can just act there.
 > **Source:** [[08 - PRODUCTION/drafts/<slug>/<slug>|the draft]]
 > **Your action:** `[ ] ✅ Accept & publish` · `[ ] 🛑 Reject` · `[ ] ✏️ Reject + reason` · `[ ] ✏️ Something else`
 > *(every option set ends with the free-form box — playbook § _The universal box_)*
-> **Suggested actions (best takeaways):** ✅ accept — the lesson clears the new-to-the owner gate; the only
+> **Suggested actions (best takeaways):** ✅ accept — the lesson clears the new-to-you gate; the only
 > soft spot is the opening anecdote.
 
 ## Notes
@@ -61,5 +61,6 @@ in the vault, so the owner has everything in Obsidian and can just act there.
 - **Two kinds of "card" — don't conflate them:** a **decision card** is an inbox surface (this macro,
   `00.01`, `type: decision-card`); a *Create a card* box makes a **project card** in `01 - PROJECTS/01.01 - cards/`.
   A pick-from-a-set gets the former; tracked work gets the latter.
-- The **checked box is the owner's approval**; the inbox sweep (`cf2d5164`) performs it.
+- The **checked box is the owner's approval**; the inbox sweep — the scheduled inbox job registered at
+  install time — performs it.
 - Distinct from the **Intake** (`00.02`): Intake = owner → agent; a handoff = agent → owner.
