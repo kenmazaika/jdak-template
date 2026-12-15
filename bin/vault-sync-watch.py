@@ -15,12 +15,51 @@ Modes:  (default) run the daemon  |  --selftest: check remote+walk, no sync.
 """
 import hashlib, json, os, sys, time, subprocess, threading
 
-WS       = os.environ.get("JDAK_WORKSPACE", os.path.expanduser("~/.openclaw/workspace"))
-VAULT    = os.environ.get("JDAK_VAULT_ROOT", os.path.join(WS, "Vault"))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_vault_paths():
+    """Read the configured JDAK paths from the sibling vault-paths.sh.
+
+    The shell sync scripts source that file as the single source of truth. Its
+    default-assignment lines keep already-exported values. Source it in a child
+    bash so an edited file redirects the watcher too; a missing, unreadable, or
+    broken file falls back to the current environment/defaults.
+    """
+    script = os.path.join(SCRIPT_DIR, "vault-paths.sh")
+    if not os.path.isfile(script):
+        return {}
+    try:
+        out = subprocess.run(
+            ["bash", "-c",
+             '. "$1" && printf "%s\\n%s\\n%s\\n" "$JDAK_WORKSPACE" "$JDAK_VAULT_ROOT" "$JDAK_DROPBOX_DEST"',
+             "_", script],
+            check=True, capture_output=True, text=True, timeout=10)
+        parts = out.stdout.splitlines()
+        if len(parts) < 3:
+            return {}
+        return {
+            "JDAK_WORKSPACE": parts[0].strip(),
+            "JDAK_VAULT_ROOT": parts[1].strip(),
+            "JDAK_DROPBOX_DEST": parts[2].strip(),
+        }
+    except Exception:
+        return {}
+
+
+VP = load_vault_paths()
+
+
+def _cfg(name, default):
+    return os.environ.get(name) or VP.get(name) or default
+
+
+WS       = _cfg("JDAK_WORKSPACE", os.path.expanduser("~/.openclaw/workspace"))
+VAULT    = _cfg("JDAK_VAULT_ROOT", os.path.join(WS, "Vault"))
 SYNC     = os.environ.get("WATCH_SYNC", os.path.join(WS, "bin", "vault-sync.sh"))
 LOG      = os.environ.get("WATCH_LOG", os.path.join(WS, "logs", "vault-sync-watch.log"))
 STATUS   = os.environ.get("WATCH_STATUS", os.path.join(WS, "logs", "vault-sync-watch-state.json"))
-REMOTE   = os.environ.get("JDAK_DROPBOX_DEST", "dropbox:Apps/remotely-save/jdak-stack")
+REMOTE   = _cfg("JDAK_DROPBOX_DEST", "dropbox:Apps/remotely-save/jdak-stack")
 RCLONE   = os.environ.get("RCLONE", os.path.expanduser("~/.local/bin/rclone"))
 RCLONE_CONFIG = os.environ.get("RCLONE_CONFIG", os.path.expanduser("~/.config/rclone/rclone.conf"))
 DEBOUNCE     = int(os.environ.get("WATCH_DEBOUNCE", "20"))       # quiet seconds before firing
