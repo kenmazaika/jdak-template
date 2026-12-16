@@ -25,13 +25,15 @@ a set of rules, and a handful of hooks — that makes that practical for a real 
 - **`TEMPLATE.md`** — how to fork this into your own instance, and what to strip.
 - **`INBOX.md`** — the agent → owner handoff board.
 
+**Written up in full:** [A Walkthrough of My Obsidian Vault](https://notesfromtheloop.com/blog/obsidian-vault-structure/) is the tour of each shelf and why it exists, with companion guides for the [inbox](https://notesfromtheloop.com/blog/obsidian-inbox-system/) and the [phone sync](https://notesfromtheloop.com/blog/obsidian-vault-on-your-phone/) and a [seven-part email course](https://notesfromtheloop.com/loop-breakdown/).
+
 ## Getting started (install in ~20 minutes)
 
 This repo **is** the template. The full step-by-step is [Install JDAK](05%20-%20KITS/05.04%20-%20install/index.md); the
 short version:
 
 1. **Obsidian** (desktop + mobile) + **Dropbox** (desktop + mobile).
-2. **Clone/fork** the vault to `$WS/Vault` (`$WS` is the agent workspace, usually `~/.openclaw/workspace`); connect a **private GitHub repo**.
+2. **Clone/fork** the vault to `$WS/Vault` (`$WS` is the agent workspace, usually `~/.openclaw/workspace`) with `gh repo create my-jdak --template kenmazaika/jdak-template --private --clone` — or **Use this template** on the repo page; connect a **private GitHub repo**.
 3. **Wire the sync** — `bin/vault-sync.sh` (two-way `rclone bisync`, preserve-both) plus the
    **event-driven watcher** `bin/vault-sync-watch.py` + its systemd *user* unit; keep a 15-min cron as the
    backstop. Edit one line in `bin/vault-paths.sh` when the vault moves.
