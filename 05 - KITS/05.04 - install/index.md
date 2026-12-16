@@ -24,7 +24,7 @@ wire it to an agent (OpenClaw, Hermes, …). Two audiences: **the human** (A–C
 - `git` + the **GitHub CLI** (`gh`, signed in) — it creates your private repo from the template in Part B.
 - `rclone` (`~/.local/bin/rclone`) with a `dropbox` remote.
 - **Python 3** (stdlib only — no pip packages needed).
-- An agent (OpenClaw) with a workspace and a `skills/` dir.
+- An agent (OpenClaw or Hermes) with a workspace and a `skills/` dir.
 
 ---
 
@@ -47,7 +47,7 @@ export WS="$HOME/.openclaw/workspace"
 export VAULT="$WS/Vault"
 mkdir -p "$WS" && cd "$WS"
 
-gh repo create my-jdak --template your-org/jdak-template --private --clone
+gh repo create my-jdak --template kenmazaika/jdak-template --private --clone
 mv my-jdak "$VAULT"
 cd "$VAULT"
 git status                                                   # clean, one commit
@@ -64,7 +64,7 @@ check-first bootstrap in Parts C–D, which runs from files you can now read and
   `git clone git@github.com:<you>/<your-repo>.git "$VAULT"`. Nothing else to fix up.
 - **Plain clone** of the template — you inherit JDAK's history, so re-point the remotes:
   ```bash
-  git clone https://github.com/your-org/jdak-template.git "$VAULT"
+  git clone https://github.com/kenmazaika/jdak-template.git "$VAULT"
   cd "$VAULT"
   git remote rename origin template
   git remote add origin git@github.com:<you>/<your-vault>.git

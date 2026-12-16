@@ -44,7 +44,7 @@ empty) the instance.
 ## Instantiate (10-minute procedure)
 
 1. **Create your vault from the template.** Run
-   `gh repo create my-jdak --template your-org/jdak-template --private --clone`, then move the clone
+   `gh repo create my-jdak --template kenmazaika/jdak-template --private --clone`, then move the clone
    where your agent expects the vault. See `05 - KITS/05.04 - install/index.md` for browser and plain-clone
    fallbacks.
 2. **Name and locate it.** Set `JDAK_VAULT_ROOT` and `JDAK_DROPBOX_DEST` in `bin/vault-paths.sh`, and,
