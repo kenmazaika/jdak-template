@@ -35,12 +35,25 @@ From the workspace that contains the source `Vault/` and the template clone, reb
 PUSH=0 bash bin/regenerate-template.sh
 ```
 
+If the source vault already carries unrelated edits that are not part of your change, authorize only
+the paths your change owns. Write one repo-relative path per line to a scope file (a trailing `/`
+authorizes a directory), then pass it to the build:
+
+```bash
+SCOPE_FILE=scope.txt PUSH=0 bash bin/regenerate-template.sh
+```
+
+The build still regenerates from the source, then restores every out-of-scope path to `origin/main`
+(new out-of-scope files are dropped), so nothing is hand-edited and the next full rebuild behaves
+normally.
+
 Then inspect and validate the generated repository:
 
 ```bash
-git -C tmp/jdak-template diff --name-only origin/main...HEAD
-git -C tmp/jdak-template diff --check
-bash -n bin/regenerate-template.sh tmp/jdak-template/bin/regenerate-template.sh
+git -C tmp/jdak-template diff --name-only origin/main...HEAD   # must equal your scope, when you used one
+git -C tmp/jdak-template diff --check origin/main...HEAD
+bash -n bin/regenerate-template.sh
+bash -n tmp/jdak-template/bin/regenerate-template.sh
 grep -RInE 'owner-specific-name|/absolute/personal/path|[0-9]{17,20}' \
   tmp/jdak-template --exclude-dir=.git
 ```
